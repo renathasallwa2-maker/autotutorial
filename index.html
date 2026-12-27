@@ -1,154 +1,148 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youfix AI - Auto Tutorial</title>
+<title>Auto Tutorial AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0c1020;color:white;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:linear-gradient(120deg,#6428d9,#147de5)}
-.logo{font-size:25px;font-weight:800}
-header p{font-size:13px;color:#e4eaff}
-main{padding:18px;max-width:650px;margin:auto}
-h2{font-size:21px;margin-bottom:7px}
-.desc{color:#aab3ca;font-size:13px;line-height:1.6}
-.card{background:#171e32;border:1px solid #29334c;border-radius:17px;padding:17px;margin:16px 0}
-.upload{border:2px dashed #6474a0;border-radius:14px;padding:30px 12px;text-align:center;cursor:pointer}
-.upload span{font-size:40px}
-.upload p{color:#b9c5df;font-size:13px}
-input,select,textarea{width:100%;padding:13px;background:#0e1527;color:white;border:1px solid #35415d;border-radius:10px;margin-top:9px;font-size:14px}
-label{font-size:13px;color:#c8d2e8;display:block;margin-top:17px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(100deg,#7538e8,#1685ed);color:white;font-size:15px;font-weight:bold;margin-top:17px;cursor:pointer}
-video{width:100%;border-radius:12px;margin-top:15px;background:#080b13}
-.hidden{display:none}
-.info{background:#101b31;padding:13px;border-radius:10px;color:#b8c9ed;font-size:12px;line-height:1.7}
-.status{color:#9db8ff;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#71809e;font-size:11px;padding:25px}
+body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;border-bottom:1px solid #252c40;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:800;color:#a995ff}
+.logo span{color:white}
+.tag{font-size:11px;background:#211b40;color:#c7baff;padding:8px 11px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:24px 17px 50px}
+h1{font-size:30px;line-height:1.2;margin:15px 0}
+h1 span{color:#a995ff}
+.sub{color:#9ba5bb;font-size:14px;line-height:1.6}
+.card{background:#121a2b;border:1px solid #29334b;border-radius:17px;padding:18px;margin-top:20px}
+h2{font-size:17px;margin:0 0 15px}
+.upload{border:2px dashed #6354a5;border-radius:14px;padding:30px 15px;text-align:center;background:#19182e}
+.upload .symbol{font-size:38px}
+.upload p{color:#aeb6cb;font-size:13px}
+button,.filebtn{border:0;border-radius:10px;padding:13px 17px;background:#9276ff;color:white;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:13px;background:#0c1322;border:1px solid #34405a;border-radius:10px;color:white;margin-top:8px}
+label{font-size:13px;color:#c5cce0;display:block;margin-top:16px}
+video{width:100%;border-radius:12px;background:#05070c;margin-top:12px;max-height:350px}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.previewbox{background:#0b1220;border:1px solid #303a50;border-radius:12px;padding:12px;min-width:0}
+.previewbox h3{font-size:13px;margin:0 0 10px}
+.empty{height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#78849d;font-size:12px;padding:10px}
+.action{width:100%;margin-top:20px;font-size:15px;padding:16px}
+.note{font-size:12px;color:#8995ac;line-height:1.6}
+.status{margin-top:14px;padding:12px;border-radius:10px;background:#20233b;color:#c8bdff;font-size:13px;line-height:1.5;display:none}
+footer{text-align:center;color:#65718a;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">✦ Youfix_Ai</div>
- <p>Ubah video biasa menjadi tutorial yang lebih menarik.</p>
+ <div class="logo">✦ Auto<span>Tutorial</span></div>
+ <div class="tag">AI VIDEO STUDIO</div>
 </header>
 
 <main>
- <h2>Auto Tutorial Studio</h2>
- <p class="desc">Masukkan video tutorial kamu. AI nantinya akan membantu memilih bagian penting, merapikan video, dan membuat narasi otomatis.</p>
+ <p class="tag">CREATE TUTORIAL AUTOMATICALLY</p>
+ <h1>Ubah video biasa menjadi <span>tutorial profesional.</span></h1>
+ <p class="sub">Upload rekaman layar kamu. Siapkan konsep tutorial dengan narasi, subtitle, animasi, dan petunjuk langkah demi langkah.</p>
 
  <section class="card">
-  <h3>① Upload Video</h3>
-  <div class="upload" onclick="document.getElementById('videoFile').click()">
-   <span>🎬</span>
-   <h3>Pilih Video dari Galeri</h3>
-   <p>Ketuk untuk memilih video tutorial kamu</p>
-   <p>MP4, MOV, dan format video yang didukung browser</p>
+  <h2>01 · Upload video kamu</h2>
+  <div class="upload">
+   <div class="symbol">📁</div>
+   <strong>Pilih video tutorial</strong>
+   <p>Upload rekaman layar atau video mentah kamu.</p>
+   <label class="filebtn" for="videoFile">PILIH VIDEO</label>
+   <input id="videoFile" type="file" accept="video/*" style="display:none">
   </div>
-  <input id="videoFile" type="file" accept="video/*" class="hidden">
-  <div id="previewArea" class="hidden">
-   <video id="preview" controls playsinline></video>
-   <p id="fileInfo" class="status"></p>
+  <div id="originalArea" style="display:none">
+   <p class="note" id="fileInfo"></p>
+   <video id="originalVideo" controls playsinline></video>
   </div>
  </section>
 
  <section class="card">
-  <h3>② Atur Tutorial</h3>
-
-  <label>Judul Tutorial</label>
-  <input id="judul" placeholder="Contoh: Cara Edit Foto di CapCut">
-
-  <label>Penjelasan atau tujuan tutorial</label>
-  <textarea id="tujuan" rows="3" placeholder="Jelaskan isi video dan hasil yang diinginkan..."></textarea>
-
-  <label>Durasi maksimal hasil video</label>
-  <select id="durasi">
-   <option value="120">Maksimal 2 menit</option>
+  <h2>02 · Atur tutorial</h2>
+  <label>Judul tutorial</label>
+  <input id="title" placeholder="Contoh: Cara edit foto estetik di CapCut">
+  <label>Jenis tutorial</label>
+  <select id="category">
+   <option>Tutorial CapCut</option>
+   <option>Tutorial AI Lab</option>
+   <option>Tutorial editing foto</option>
+   <option>Tutorial editing video</option>
+   <option>Tutorial aplikasi lainnya</option>
   </select>
-
-  <label>Suara Narasi AI</label>
-  <select id="suara">
-   <option value="female">Suara perempuan</option>
-   <option value="male">Suara laki-laki</option>
-   <option value="none">Tanpa narasi</option>
+  <label>Suara narator</label>
+  <select id="voice">
+   <option>Perempuan</option>
+   <option>Laki-laki</option>
   </select>
-
-  <label>Subtitle</label>
-  <select id="subtitle">
-   <option value="yes">Tambahkan subtitle otomatis</option>
-   <option value="no">Tanpa subtitle</option>
+  <label>Durasi maksimal</label>
+  <select id="duration">
+   <option>2 menit</option>
+   <option>1 menit</option>
   </select>
-
-  <label>Gaya Editing</label>
-  <select id="style">
-   <option>Modern dan profesional</option>
-   <option>Cerah dan estetik</option>
-   <option>Minimalis dan bersih</option>
-   <option>Cepat dan dinamis</option>
+  <label>Format video</label>
+  <select>
+   <option>Vertikal 9:16 · TikTok / Reels / Shorts</option>
   </select>
  </section>
 
  <section class="card">
-  <h3>③ Proses Otomatis</h3>
-  <div class="info">
-   ✦ Menganalisis isi video<br>
-   ✦ Memilih bagian penting<br>
-   ✦ Memotong jeda dan pengulangan<br>
-   ✦ Menjaga urutan langkah tutorial<br>
-   ✦ Menambahkan subtitle dan narasi<br>
-   ✦ Menghasilkan video maksimal 2 menit
+  <h2>03 · Preview hasil</h2>
+  <div class="preview">
+   <div class="previewbox">
+    <h3>VIDEO ASLI</h3>
+    <div class="empty" id="beforeText">Video asli akan muncul di sini.</div>
+   </div>
+   <div class="previewbox">
+    <h3>HASIL TUTORIAL AI</h3>
+    <div class="empty" id="afterText">Hasil edit akan muncul di sini setelah mesin AI terhubung.</div>
+   </div>
   </div>
-  <button onclick="generate()">✦ BUAT TUTORIAL OTOMATIS</button>
-  <p id="status" class="status"></p>
  </section>
+
+ <button class="action" id="createBtn">✦ SIAPKAN TUTORIAL</button>
+ <div class="status" id="status"></div>
+ <p class="note">Catatan: Ini adalah versi antarmuka awal. Pemrosesan AI, pemotongan otomatis, narasi suara, animasi, dan ekspor video belum aktif sampai mesin backend dihubungkan.</p>
 </main>
-
-<footer>Youfix_Ai • Smart Tutorial Creator</footer>
+<footer>AutoTutorial AI · Create smarter, teach better.</footer>
 
 <script>
 const fileInput=document.getElementById('videoFile');
-const preview=document.getElementById('preview');
+const video=document.getElementById('originalVideo');
+const statusBox=document.getElementById('status');
 let videoURL=null;
 
 fileInput.addEventListener('change',()=>{
  const file=fileInput.files[0];
  if(!file)return;
-
- if(!file.type.startsWith('video/')){
-  alert('Pilih file video terlebih dahulu.');
-  return;
- }
-
  if(videoURL)URL.revokeObjectURL(videoURL);
  videoURL=URL.createObjectURL(file);
- preview.src=videoURL;
- document.getElementById('previewArea').classList.remove('hidden');
-
- preview.onloadedmetadata=()=>{
-  const seconds=Math.floor(preview.duration);
-  const minutes=Math.floor(seconds/60);
-  const remaining=seconds%60;
-  document.getElementById('fileInfo').textContent=
-   'Video: '+file.name+' • Durasi: '+minutes+' menit '+remaining+' detik';
- };
+ video.src=videoURL;
+ document.getElementById('originalArea').style.display='block';
+ document.getElementById('fileInfo').textContent='Video dipilih: '+file.name;
+ document.getElementById('beforeText').textContent='Video asli berhasil dimuat.';
 });
 
-function generate(){
+document.getElementById('createBtn').addEventListener('click',()=>{
  const file=fileInput.files[0];
- const status=document.getElementById('status');
-
+ const title=document.getElementById('title').value.trim();
  if(!file){
-  alert('Silakan upload video tutorial terlebih dahulu.');
+  show('Pilih video terlebih dahulu.');
   return;
  }
-
- if(!document.getElementById('judul').value.trim()){
-  alert('Masukkan judul tutorial terlebih dahulu.');
+ if(!title){
+  show('Isi judul tutorial terlebih dahulu.');
   return;
  }
+ show('Video dan pengaturan berhasil disiapkan. Mesin AI belum terhubung, jadi video belum diproses atau diekspor. Tahap berikutnya adalah menyambungkan backend Auto Tutorial.');
+});
 
- status.textContent='Video berhasil dipilih. Antarmuka Auto Tutorial siap. Mesin AI untuk analisis, pemangkasan, subtitle, dan suara narasi masih perlu disambungkan ke server.';
+function show(message){
+ statusBox.textContent=message;
+ statusBox.style.display='block';
 }
 </script>
 </body>

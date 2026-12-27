@@ -3,147 +3,182 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auto Tutorial AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoTutorial AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;border-bottom:1px solid #252c40;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:21px;font-weight:800;color:#a995ff}
-.logo span{color:white}
-.tag{font-size:11px;background:#211b40;color:#c7baff;padding:8px 11px;border-radius:20px}
-main{max-width:760px;margin:auto;padding:24px 17px 50px}
-h1{font-size:30px;line-height:1.2;margin:15px 0}
+body{margin:0;background:#090d18;color:#f5f5ff;font-family:Arial}
+header{padding:20px;background:#121a2b;border-bottom:1px solid #303750}
+.logo{font-size:23px;font-weight:bold;color:#a995ff}
+main{max-width:700px;margin:auto;padding:20px 15px 45px}
+h1{font-size:29px;line-height:1.2}
 h1 span{color:#a995ff}
-.sub{color:#9ba5bb;font-size:14px;line-height:1.6}
-.card{background:#121a2b;border:1px solid #29334b;border-radius:17px;padding:18px;margin-top:20px}
+.desc,.note{color:#9ca8c0;font-size:13px;line-height:1.6}
+.card{background:#141d30;border:1px solid #303a53;border-radius:16px;padding:17px;margin-top:18px}
 h2{font-size:17px;margin:0 0 15px}
-.upload{border:2px dashed #6354a5;border-radius:14px;padding:30px 15px;text-align:center;background:#19182e}
-.upload .symbol{font-size:38px}
-.upload p{color:#aeb6cb;font-size:13px}
-button,.filebtn{border:0;border-radius:10px;padding:13px 17px;background:#9276ff;color:white;font-weight:bold;cursor:pointer}
-input,select{width:100%;padding:13px;background:#0c1322;border:1px solid #34405a;border-radius:10px;color:white;margin-top:8px}
-label{font-size:13px;color:#c5cce0;display:block;margin-top:16px}
-video{width:100%;border-radius:12px;background:#05070c;margin-top:12px;max-height:350px}
-.preview{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.previewbox{background:#0b1220;border:1px solid #303a50;border-radius:12px;padding:12px;min-width:0}
-.previewbox h3{font-size:13px;margin:0 0 10px}
-.empty{height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:#78849d;font-size:12px;padding:10px}
-.action{width:100%;margin-top:20px;font-size:15px;padding:16px}
-.note{font-size:12px;color:#8995ac;line-height:1.6}
-.status{margin-top:14px;padding:12px;border-radius:10px;background:#20233b;color:#c8bdff;font-size:13px;line-height:1.5;display:none}
-footer{text-align:center;color:#65718a;font-size:12px;padding:25px}
+label{display:block;font-size:13px;color:#c8cde0;margin:14px 0 7px}
+input,select{width:100%;padding:13px;background:#0b1323;border:1px solid #39445e;border-radius:9px;color:white}
+input[type=range]{padding:0;accent-color:#9b83ff}
+button{border:0;border-radius:10px;background:#9276ff;color:white;padding:14px;font-weight:bold;cursor:pointer}
+.upload{padding:25px;text-align:center;border:2px dashed #7963be;border-radius:13px;background:#1b1b35}
+video{width:100%;max-height:400px;background:#000;border-radius:10px}
+.stage{position:relative;width:100%;aspect-ratio:9/16;max-height:520px;background:#05070d;border-radius:13px;overflow:hidden;margin-top:12px}
+.stage video{width:100%;height:100%;object-fit:contain}
+.caption{position:absolute;left:5%;right:5%;bottom:12%;text-align:center;font-size:23px;font-weight:bold;color:white;text-shadow:0 2px 5px black,0 0 8px black;pointer-events:none}
+.pointer{position:absolute;left:50%;top:45%;font-size:43px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 4px black);pointer-events:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{width:100%;margin-top:18px}
+.status{display:none;margin-top:13px;padding:12px;background:#242443;border-radius:10px;color:#d5cbff;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">✦ Auto<span>Tutorial</span></div>
- <div class="tag">AI VIDEO STUDIO</div>
-</header>
-
+<header><div class="logo">✦ AutoTutorial AI</div></header>
 <main>
- <p class="tag">CREATE TUTORIAL AUTOMATICALLY</p>
- <h1>Ubah video biasa menjadi <span>tutorial profesional.</span></h1>
- <p class="sub">Upload rekaman layar kamu. Siapkan konsep tutorial dengan narasi, subtitle, animasi, dan petunjuk langkah demi langkah.</p>
+<h1>Ubah video menjadi <span>tutorial profesional.</span></h1>
+<p class="desc">Upload video mentah dan siapkan tutorial dengan teks, suara, penunjuk, dan animasi.</p>
 
- <section class="card">
-  <h2>01 · Upload video kamu</h2>
-  <div class="upload">
-   <div class="symbol">📁</div>
-   <strong>Pilih video tutorial</strong>
-   <p>Upload rekaman layar atau video mentah kamu.</p>
-   <label class="filebtn" for="videoFile">PILIH VIDEO</label>
-   <input id="videoFile" type="file" accept="video/*" style="display:none">
-  </div>
-  <div id="originalArea" style="display:none">
-   <p class="note" id="fileInfo"></p>
-   <video id="originalVideo" controls playsinline></video>
-  </div>
- </section>
+<section class="card">
+<h2>01 · Upload video</h2>
+<div class="upload">
+<div style="font-size:35px">📁</div>
+<p>Pilih rekaman layar kamu</p>
+<input id="file" type="file" accept="video/*">
+</div>
+<p class="note" id="fileName">Belum ada video.</p>
+<video id="original" controls playsinline></video>
+</section>
 
- <section class="card">
-  <h2>02 · Atur tutorial</h2>
-  <label>Judul tutorial</label>
-  <input id="title" placeholder="Contoh: Cara edit foto estetik di CapCut">
-  <label>Jenis tutorial</label>
-  <select id="category">
-   <option>Tutorial CapCut</option>
-   <option>Tutorial AI Lab</option>
-   <option>Tutorial editing foto</option>
-   <option>Tutorial editing video</option>
-   <option>Tutorial aplikasi lainnya</option>
-  </select>
-  <label>Suara narator</label>
-  <select id="voice">
-   <option>Perempuan</option>
-   <option>Laki-laki</option>
-  </select>
-  <label>Durasi maksimal</label>
-  <select id="duration">
-   <option>2 menit</option>
-   <option>1 menit</option>
-  </select>
-  <label>Format video</label>
-  <select>
-   <option>Vertikal 9:16 · TikTok / Reels / Shorts</option>
-  </select>
- </section>
+<section class="card">
+<h2>02 · Pengaturan tutorial</h2>
+<label>Judul tutorial</label>
+<input id="title" placeholder="Cara edit foto estetik di CapCut">
+<label>Jenis tutorial</label>
+<select id="category">
+<option>Tutorial CapCut</option>
+<option>Tutorial AI Lab</option>
+<option>Tutorial editing foto</option>
+<option>Tutorial editing video</option>
+<option>Tutorial aplikasi lainnya</option>
+</select>
+<label>Suara narator</label>
+<select id="voice"><option>Perempuan</option><option>Laki-laki</option></select>
+<label>Durasi maksimal</label>
+<select id="duration"><option>2 menit</option><option>1 menit</option></select>
+</section>
 
- <section class="card">
-  <h2>03 · Preview hasil</h2>
-  <div class="preview">
-   <div class="previewbox">
-    <h3>VIDEO ASLI</h3>
-    <div class="empty" id="beforeText">Video asli akan muncul di sini.</div>
-   </div>
-   <div class="previewbox">
-    <h3>HASIL TUTORIAL AI</h3>
-    <div class="empty" id="afterText">Hasil edit akan muncul di sini setelah mesin AI terhubung.</div>
-   </div>
-  </div>
- </section>
+<section class="card">
+<h2>03 · Editor subtitle otomatis</h2>
+<p class="note">Tulis contoh teks untuk melihat tampilannya di video.</p>
+<label>Teks subtitle</label>
+<input id="captionInput" value="Tekan tombol yang ditunjuk!">
+<label>Posisi subtitle</label>
+<select id="captionPos">
+<option value="12">Bawah</option>
+<option value="45">Tengah</option>
+<option value="78">Atas</option>
+</select>
+<label>Ukuran teks</label>
+<input id="captionSize" type="range" min="14" max="36" value="23">
+</section>
 
- <button class="action" id="createBtn">✦ SIAPKAN TUTORIAL</button>
- <div class="status" id="status"></div>
- <p class="note">Catatan: Ini adalah versi antarmuka awal. Pemrosesan AI, pemotongan otomatis, narasi suara, animasi, dan ekspor video belum aktif sampai mesin backend dihubungkan.</p>
+<section class="card">
+<h2>04 · Penunjuk dan animasi</h2>
+<label>Pilih penunjuk</label>
+<select id="pointerType">
+<option value="👆">Jari penunjuk</option>
+<option value="👇">Jari ke bawah</option>
+<option value="➜">Panah</option>
+<option value="🔴">Lingkaran merah</option>
+<option value="⭕">Lingkaran sorotan</option>
+<option value="">Tanpa penunjuk</option>
+</select>
+<div class="grid">
+<div>
+<label>Posisi mendatar</label>
+<input id="pointerX" type="range" min="5" max="95" value="50">
+</div>
+<div>
+<label>Posisi vertikal</label>
+<input id="pointerY" type="range" min="5" max="95" value="45">
+</div>
+</div>
+<label>Efek penunjuk</label>
+<select id="effect">
+<option>Berdenyut</option>
+<option>Berkedip</option>
+<option>Diam</option>
+</select>
+</section>
+
+<section class="card">
+<h2>05 · Preview hasil tutorial</h2>
+<p class="note">Putar video untuk melihat contoh subtitle dan penunjuk.</p>
+<div class="stage">
+<video id="preview" playsinline muted></video>
+<div class="caption" id="caption">Tekan tombol yang ditunjuk!</div>
+<div class="pointer" id="pointer">👆</div>
+</div>
+</section>
+
+<button class="action" id="create">✦ SIAPKAN TUTORIAL</button>
+<div class="status" id="status"></div>
+<p class="note">Versi ini menyediakan preview dan pengaturan overlay. Analisis AI, subtitle dari ucapan, deteksi klik otomatis, narasi suara, dan ekspor video final memerlukan backend yang belum terhubung.</p>
 </main>
-<footer>AutoTutorial AI · Create smarter, teach better.</footer>
 
 <script>
-const fileInput=document.getElementById('videoFile');
-const video=document.getElementById('originalVideo');
-const statusBox=document.getElementById('status');
-let videoURL=null;
+const $=id=>document.getElementById(id);
+let url=null;
 
-fileInput.addEventListener('change',()=>{
- const file=fileInput.files[0];
- if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);
- video.src=videoURL;
- document.getElementById('originalArea').style.display='block';
- document.getElementById('fileInfo').textContent='Video dipilih: '+file.name;
- document.getElementById('beforeText').textContent='Video asli berhasil dimuat.';
+$('file').addEventListener('change',()=>{
+ const f=$('file').files[0];
+ if(!f)return;
+ if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(f);
+ $('original').src=url;
+ $('preview').src=url;
+ $('fileName').textContent='Video: '+f.name;
+ $('original').load();
+ $('preview').load();
 });
 
-document.getElementById('createBtn').addEventListener('click',()=>{
- const file=fileInput.files[0];
- const title=document.getElementById('title').value.trim();
- if(!file){
-  show('Pilih video terlebih dahulu.');
+$('original').addEventListener('play',()=>$('preview').play());
+$('original').addEventListener('pause',()=>$('preview').pause());
+$('original').addEventListener('seeked',()=>{$('preview').currentTime=$('original').currentTime});
+
+function update(){
+ $('caption').textContent=$('captionInput').value;
+ $('caption').style.bottom=(100-Number($('captionPos').value))+'%';
+ $('caption').style.fontSize=$('captionSize').value+'px';
+ $('pointer').textContent=$('pointerType').value;
+ $('pointer').style.display=$('pointerType').value?'block':'none';
+ $('pointer').style.left=$('pointerX').value+'%';
+ $('pointer').style.top=$('pointerY').value+'%';
+ $('pointer').style.animation=$('effect').value==='Berdenyut'?'pulse 1s infinite':$('effect').value==='Berkedip'?'blink .7s infinite':'none';
+}
+['captionInput','captionPos','captionSize','pointerType','pointerX','pointerY','effect'].forEach(id=>{
+ $(id).addEventListener('input',update);
+ $(id).addEventListener('change',update);
+});
+$('create').onclick=()=>{
+ if(!$('file').files.length){
+  show('Silakan upload video terlebih dahulu.');
   return;
  }
- if(!title){
+ if(!$('title').value.trim()){
   show('Isi judul tutorial terlebih dahulu.');
   return;
  }
- show('Video dan pengaturan berhasil disiapkan. Mesin AI belum terhubung, jadi video belum diproses atau diekspor. Tahap berikutnya adalah menyambungkan backend Auto Tutorial.');
-});
-
-function show(message){
- statusBox.textContent=message;
- statusBox.style.display='block';
+ show('Pengaturan tutorial siap. Mesin AI belum terhubung. Preview overlay bisa digunakan, tetapi belum menghasilkan video final.');
+};
+function show(t){
+ $('status').textContent=t;
+ $('status').style.display='block';
 }
+update();
 </script>
+<style>
+@keyframes pulse{50%{scale:1.25}}
+@keyframes blink{50%{opacity:.2}}
+</style>
 </body>
 </html>
